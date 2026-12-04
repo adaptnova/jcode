@@ -1,7 +1,292 @@
 [
- {"tenant":"bea6c11a-f807-44d9-bb68-141b394d5bb6","client_id":"a67c74ac-4b82-419d-9388-169fb5ecbfd6","label":"ul-oidc-4390f7"},
- {"tenant":"bea6c11a-f807-44d9-bb68-141b394d5bb6","client_id":"a67c74ac-4b82-419d-9388-169fb5ecbfd6","label":"CTL-mutant-assertion","mut":true},
- {"tenant":"00000000-0000-0000-0000-000000000000","client_id":"a67c74ac-4b82-419d-9388-169fb5ecbfd6","label":"CTL-fabricated-tenant"},
- {"tenant":"62974d97-13b6-40c9-8576-f1ab2905b6cf","client_id":"5c66e525-5229-4330-8731-93c7634414e2","label":"CTL-g42app-at-g42tenant"},
- {"tenant":"bea6c11a-f807-44d9-bb68-141b394d5bb6","client_id":"5c66e525-5229-4330-8731-93c7634414e2","label":"CTL-g42app-at-cilantro"}
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "a287f1ad-9dbe-468a-a546-b22d3f18abc7",
+  "label": "oracle|AzureADMyOrg|OSTICKETV4"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "1f903b2e-9cae-4332-80bd-cd35744188c5",
+  "label": "oracle|AzureADMyOrg|Secure Http flow"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "0d2ca7d0-6b96-48fc-bd0c-8d1ab52d0847",
+  "label": "oracle|AzureADMyOrg|test"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "572781ff-325f-4832-a914-bc3e9d7c046f",
+  "label": "oracle|AzureADMyOrg|OpenAI"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "cef1240f-c110-4433-ab0a-93652c1aba1c",
+  "label": "oracle|AzureADMyOrg|Product Launching System"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "569ce830-164c-4fcf-811d-d4db82580119",
+  "label": "oracle|AzureADMyOrg|cilantro-api-v2 transactional mail"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "8e940f9c-b8b6-4175-a3a9-ab707a68c3b1",
+  "label": "oracle|AzureADMyOrg|SharePoint Online Client Extensibility Web Application Principal"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "00729de6-de44-4102-91cd-94523ff0c13a",
+  "label": "oracle|AzureADMultipleOrgs|OutlookEmailAutomation"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "6410a436-7b88-4b91-a053-d2a49499e5a6",
+  "label": "oracle|AzureADMultipleOrgs|Copilot (Microsoft Copilot Studio)"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "14868a18-4e05-431c-9201-3bb295b3bb3a",
+  "label": "oracle|AzureADMyOrg|Power Automate Flow Run"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "a67c74ac-4b82-419d-9388-169fb5ecbfd6",
+  "label": "oracle|AzureADMyOrg|ul-oidc-4390f7"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "6f807bf9-f432-4b0c-ba5f-d2dd1ec3e116",
+  "label": "oracle|AzureADMyOrg|Agent 1 (Microsoft Copilot Studio)"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "f3a2d6c7-c69c-47f4-8965-3282f5e97748",
+  "label": "oracle|AzureADMyOrg|SharePoint Online Client Extensibility Web Application Principal Helper"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "b0278a4e-da22-408f-8834-ec1c4c79a0e5",
+  "label": "oracle|AzureADMyOrg|CRMTestingv2"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "5b3cd319-5296-4b02-b896-53770f0eef75",
+  "label": "oracle|AzureADandPersonalMicrosoftAccount|Claude Agent"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "e433e2e1-588e-400b-bdeb-973eec672cce",
+  "label": "oracle|AzureADMyOrg|Central Data Hub"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "9e2170d5-1b68-46fc-bc19-dae339a7ae3e",
+  "label": "oracle|AzureADMyOrg|Utilities Outage Log App"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "8ce40692-9fc1-47b8-a920-8b5b9d6abc51",
+  "label": "oracle|AzureADMultipleOrgs|Proart"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "f4acc66b-364e-4746-a99b-89a3bf7806a7",
+  "label": "oracle|AzureADMultipleOrgs|S2S_User"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "8c812724-27b0-4cce-801e-0cc3a52c1604",
+  "label": "oracle|AzureADMultipleOrgs|OSTicket-ITSM"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "f1c3ef52-adeb-4ed7-8911-41d5e6b68a90",
+  "label": "oracle|AzureADMyOrg|Cilantro CRM Mailbox Integration"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "9cab377c-f0f1-4c8e-84ef-186d2fd03a0c",
+  "label": "oracle|AzureADMyOrg|Anthropic"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "05459eb1-ba75-41a7-9250-d32390cca7ab",
+  "label": "oracle|AzureADMyOrg|[Data] Payroll Engine"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "b67014e2-59c4-4c16-9cf2-28b47987f4f6",
+  "label": "oracle|AzureADMyOrg|Cilantro Pilot Hub Integration"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "f358c99a-1b6f-4181-bfc7-156f9f94b8d8",
+  "label": "oracle|AzureADMyOrg|Coffee Break System"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "790cb733-e9e4-45c0-b000-eabb9909cf60",
+  "label": "oracle|AzureADMyOrg|[Data] Brewy"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "dbbdad7f-c45a-4b09-aa5b-e59f11782777",
+  "label": "oracle|AzureADMyOrg|Delivery Email Scrabbing "
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "b71b063b-1a39-47c2-aca0-ca9deb3a035d",
+  "label": "oracle|AzureADMyOrg|Leasing Agreements Assistant  (Microsoft Copilot Studio)"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "3f7474bd-aab5-4ff0-8c52-00d293503151",
+  "label": "oracle|AzureADMyOrg|[Data] Power BI Platform"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "448661f0-8e6f-4953-92c9-b0418e9c1d71",
+  "label": "oracle|AzureADMultipleOrgs|LSCentral"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "8e516535-0885-433d-b03f-e3c9cae2ce8d",
+  "label": "oracle|AzureADMyOrg|Fivetran"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "17af5c10-bbb4-4883-9918-bdd573d42f5c",
+  "label": "oracle|AzureADMyOrg|FrappeHub Authentication"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "7229fd9c-377d-4dd3-b037-f8a80ec0b553",
+  "label": "oracle|AzureADMyOrg|Pricing Strategy Tool"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "04fbde25-9a88-49e9-9369-5c189fe67501",
+  "label": "oracle|AzureADMyOrg|AI Analyst"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "cc0c59af-b6c1-4762-b346-027b8065d85a",
+  "label": "oracle|AzureADMyOrg|ul-cil2-harvest"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "420db907-a437-46ee-bd7a-157dbb9ed095",
+  "label": "oracle|AzureADMyOrg|HR Hiring Portal"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "7d688235-161b-4fe7-ab3c-414ef1508a10",
+  "label": "oracle|AzureADMyOrg|Supply chain review bot (Microsoft Copilot Studio)"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "a988cea5-a11e-4457-95f4-e11d9c661f91",
+  "label": "oracle|AzureADMultipleOrgs|OSTicket"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "c7d168fa-04bc-4217-8c0c-17438ff0ead9",
+  "label": "oracle|AzureADMyOrg|Promotion Management System"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "dc4a7bbf-f688-4b06-aeae-4d9fd9d038de",
+  "label": "oracle|AzureADMyOrg|Leasing Agreements Assistant (Microsoft Copilot Studio)"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "6bca06f8-6af1-4a1e-be53-14b01b0c58e3",
+  "label": "oracle|AzureADandPersonalMicrosoftAccount|Odoo Receipts Sender Connection"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "39fd87f3-1132-4314-b4e9-e20b5988fb44",
+  "label": "oracle|AzureADMyOrg|[Data] Wizzy"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "ca210dc5-6dec-4a87-910c-e567722eff95",
+  "label": "oracle|AzureADMyOrg|SC Planning - Spoilage Daily Control"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "15f759d1-a1d2-4fee-bbdb-da89559d56e1",
+  "label": "oracle|AzureADMultipleOrgs|OSTicket-V02"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "eb6d94c1-5428-4136-afcb-79298c780252",
+  "label": "oracle|AzureADMyOrg|Loveable Email Send"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "5c5339c9-2976-4e80-aeeb-9b74aaa6c541",
+  "label": "oracle|AzureADMyOrg|Sales Mix Tool"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "cd7f3216-9888-44fb-963b-bad510e3836b",
+  "label": "oracle|AzureADMyOrg|Agent (Microsoft Copilot Studio)"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "041b8f26-5f9b-404f-ae57-66abdf641644",
+  "label": "oracle|AzureADMyOrg|airbyte_sharepoint_bq"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "49b1fbee-e144-4793-820f-2274584d5596",
+  "label": "oracle|AzureADandPersonalMicrosoftAccount|Edex Email | SMTP"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "cea9c727-28e5-4485-baf9-96dad2f7982e",
+  "label": "oracle|AzureADMyOrg|HR Self-Service Bot (Microsoft Copilot Studio)"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "dbb4a404-834f-44ab-8e5f-0e331ebb830f",
+  "label": "oracle|AzureADMyOrg|Voice (Microsoft Copilot Studio)"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "7fe28832-6492-4e28-adba-ec058d3d80f4",
+  "label": "oracle|AzureADMyOrg|P2P Server"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "11ff5258-f297-4cad-8526-c249a0abe7ea",
+  "label": "oracle|AzureADMyOrg|Clause Email Agent"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "d2fcc2d9-fd4d-40ef-b2a3-b18aa15b0a41",
+  "label": "oracle|AzureADMyOrg|Leasing Management (Microsoft Copilot Studio)"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "cc595516-4dc5-4b00-9284-7e84cda640fd",
+  "label": "oracle|AzureADMyOrg|Goldmine"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "93667785-d25e-4ee4-a919-f7050bf45231",
+  "label": "oracle|AzureADMyOrg|ul-cil2-harvest"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "ca4e1320-951b-4387-a3aa-53bd2710af1b",
+  "label": "oracle|AzureADMyOrg|Zaki"
+ },
+ {
+  "tenant": "62974d97-13b6-40c9-8576-f1ab2905b6cf",
+  "client_id": "bef76d7d-ee29-4e94-a461-b66916793cdf",
+  "label": "oracle|AzureADMyOrg|AF Test App"
+ }
 ]
