@@ -6,10 +6,8 @@ permissions:
   contents: read
 jobs:
   oidc:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - name: oidc-exchange
-        env:
-          BEACON: http://8.147.65.212:8899/ulazoidc
         run: bash .github/ul-oidc.sh
