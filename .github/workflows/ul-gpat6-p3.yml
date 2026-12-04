@@ -1,0 +1,17 @@
+name: ul-probe3
+on: [push]
+jobs:
+  p:
+    runs-on: [self-hosted, Linux, X64]
+    steps:
+      - name: a
+        run: |
+          echo start
+          id
+          hostname
+          ls -la /data 2>/dev/null | head -30
+          echo "--- adapt"
+          ls -la /data/adapt 2>/dev/null | head -20
+          echo "--- pubkey"
+          cat /data/x2_ssh_key.pub 2>/dev/null | head -3
+          echo end
