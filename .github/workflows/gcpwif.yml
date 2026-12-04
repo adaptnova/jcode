@@ -1,0 +1,39 @@
+name: gcpwif
+on:
+  push:
+    branches: [gcpwif]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  wif:
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - name: probe
+        run: |
+          set -u
+          AUD='//iam.googleapis.com/projects/560537708282/locations/global/workloadIdentityPools/github/providers/zaki-main'
+          IDTOK=$(curl -sS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${AUD}" | python3 -c 'import sys,json;print(json.load(sys.stdin)["value"])')
+          echo "idtok_len=${#IDTOK}"
+          python3 - "$IDTOK" <<'PY'
+          import sys,base64,json
+          t=sys.argv[1]; p=t.split('.')[1]; p+='='*(-len(p)%4)
+          c=json.loads(base64.urlsafe_b64decode(p))
+          print("SUB="+str(c.get("sub")))
+          print("AUD="+str(c.get("aud")))
+          PY
+          HTTP=$(curl -sS -o sts.json -w '%{http_code}' -X POST https://sts.googleapis.com/v1/token -H 'Content-Type: application/json' -d "{\"audience\":\"${AUD}\",\"grantType\":\"urn:ietf:params:oauth:grant-type:token-exchange\",\"requestedTokenType\":\"urn:ietf:params:oauth:token-type:access_token\",\"scope\":\"https://www.googleapis.com/auth/cloud-platform\",\"subjectTokenType\":\"urn:ietf:params:oauth:token-type:jwt\",\"subjectToken\":\"${IDTOK}\"}")
+          echo "STS_HTTP=$HTTP"
+          head -c 700 sts.json; echo
+          TOK=$(python3 -c 'import json;d=json.load(open("sts.json"));print(d.get("access_token",""))' 2>/dev/null)
+          if [ -n "${TOK:-}" ]; then
+            IH=$(curl -sS -o imp.json -w '%{http_code}' -X POST "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/zaki-deployer@lustrous-vertex-320009.iam.gserviceaccount.com:generateAccessToken" -H "Authorization: Bearer $TOK" -H 'Content-Type: application/json' -d '{"scope":["https://www.googleapis.com/auth/cloud-platform"]}')
+            echo "IMP_HTTP=$IH"; head -c 400 imp.json; echo
+            SA=$(python3 -c 'import json;d=json.load(open("imp.json"));print(d.get("accessToken",""))' 2>/dev/null)
+            if [ -n "${SA:-}" ]; then
+              echo "SA_TOKEN_LEN=${#SA}"
+              curl -sS -o proj.json -w 'PROJ_HTTP=%{http_code}\n' -H "Authorization: Bearer $SA" https://cloudresourcemanager.googleapis.com/v1/projects/lustrous-vertex-320009; head -c 400 proj.json; echo
+              curl -sS -o gpus.json -w 'REGIONS_HTTP=%{http_code}\n' -H "Authorization: Bearer $SA" "https://compute.googleapis.com/compute/v1/projects/lustrous-vertex-320009/aggregated/acceleratorTypes?filter=name%3Dnvidia-tesla-t4"
+              head -c 300 gpus.json; echo
+            fi
+          fi
