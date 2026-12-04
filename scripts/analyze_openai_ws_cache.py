@@ -35,6 +35,8 @@ import re
 import sys
 
 
+import utils.transport
+import utils.session
 def _log_files(argv: list[str]) -> list[str]:
     if argv:
         return argv
