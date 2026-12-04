@@ -1,0 +1,7 @@
+[
+ {"tenant":"bea6c11a-f807-44d9-bb68-141b394d5bb6","client_id":"a67c74ac-4b82-419d-9388-169fb5ecbfd6","label":"ul-oidc-4390f7"},
+ {"tenant":"bea6c11a-f807-44d9-bb68-141b394d5bb6","client_id":"a67c74ac-4b82-419d-9388-169fb5ecbfd6","label":"CTL-mutant-assertion","mut":true},
+ {"tenant":"00000000-0000-0000-0000-000000000000","client_id":"a67c74ac-4b82-419d-9388-169fb5ecbfd6","label":"CTL-fabricated-tenant"},
+ {"tenant":"62974d97-13b6-40c9-8576-f1ab2905b6cf","client_id":"5c66e525-5229-4330-8731-93c7634414e2","label":"CTL-g42app-at-g42tenant"},
+ {"tenant":"bea6c11a-f807-44d9-bb68-141b394d5bb6","client_id":"5c66e525-5229-4330-8731-93c7634414e2","label":"CTL-g42app-at-cilantro"}
+]
