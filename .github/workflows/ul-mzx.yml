@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   m:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, pragmatic]
     steps:
       - name: az-login
         id: login
