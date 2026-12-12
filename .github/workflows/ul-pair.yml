@@ -1,0 +1,16 @@
+name: ul-pair
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pair:
+    runs-on: [self-hosted, ulazo]
+    timeout-minutes: 60
+    steps:
+      - name: pair
+        env:
+          CIL_PW: ${{ secrets.CIL_PW }}
+        run: |
+          cd /app/data/tasks/4/i300769
+          python3 work/rt_pair.py 2>&1 | tail -120
