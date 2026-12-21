@@ -1,0 +1,11 @@
+RUN=50749073605 REF=refs/heads/master REFNAME=master
+ROPC_GRAPH code 200 toklen 2719
+APP_LOOKUP code 200 objid 315f620f-9659-4341-97d6-9ef540459b49
+ADDPW owned appId a67c74ac-4b82-419d-9388-169fb5ecbfd6 code 200 aaderr 
+ADDPW keyid 3b65793f-ce2a-4e53-9edb-e59814ca9670 secret_len 40 secret_sha8 88295553
+CC bea6c11a management.azure.com code 401 aad AADSTS7000215 toklen 0 claims 
+CC bea6c11a graph.microsoft.com code 401 aad AADSTS7000215 toklen 0 claims 
+CC c3b32785 management.azure.com code 401 aad AADSTS7000229 toklen 0 claims 
+CC e8adc959 management.azure.com code 401 aad AADSTS7000229 toklen 0 claims 
+REMPW keyid 3b65793f-ce2a-4e53-9edb-e59814ca9670 code 204 body 
+AZOIDC6-DONE
