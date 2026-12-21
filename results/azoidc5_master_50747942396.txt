@@ -1,0 +1,90 @@
+RUN=50747942396 REF=refs/heads/master REFNAME=master
+ROPC_GRAPH code 200 toklen 2718
+ROPC_ARM code 200 toklen 2067
+APPS_TOTAL 59
+APPMETA a287f1ad-9dbe-468a-a546-b22d3f18abc7 | OSTICKETV4 |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 0673cdeb-fc63-4e84-aad5-2d8b5be95234
+APPMETA 1f903b2e-9cae-4332-80bd-cd35744188c5 | Secure Http flow |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= 096d82be-5fbd-4d02-bf68-346fe30983a9
+APPMETA 0d2ca7d0-6b96-48fc-bd0c-8d1ab52d0847 | test |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 0efd392e-b82c-42b6-b15d-23f59eea9316
+APPMETA 572781ff-325f-4832-a914-bc3e9d7c046f | OpenAI |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= 10a4ec73-5f6a-48c8-9dc4-bae29c7f3655
+APPMETA cef1240f-c110-4433-ab0a-93652c1aba1c | Product Launching System |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 130e7807-bd57-403d-a0a2-4f1c7fe88711
+APPMETA 569ce830-164c-4fcf-811d-d4db82580119 | cilantro-api-v2 transactional mail |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 145d4829-3dd0-4f21-be4d-a1478f29f632
+APPMETA 8e940f9c-b8b6-4175-a3a9-ab707a68c3b1 | SharePoint Online Client Extensibility Web A |aud= AzureADMyOrg |pw= 2 |key= 0 |obj= 20eb7bda-12da-4bec-b557-b1cff72b7b41
+APPMETA 00729de6-de44-4102-91cd-94523ff0c13a | OutlookEmailAutomation |aud= AzureADMultipleOrgs |pw= 1 |key= 0 |obj= 24857e2b-9fe3-4a5e-9fb7-ead36d363cc9
+APPMETA 6410a436-7b88-4b91-a053-d2a49499e5a6 | Copilot (Microsoft Copilot Studio) |aud= AzureADMultipleOrgs |pw= 0 |key= 0 |obj= 29bc8d3b-289f-4fbd-aacb-39bb2a7cb959
+APPMETA 14868a18-4e05-431c-9201-3bb295b3bb3a | Power Automate Flow Run |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 29f8a609-a398-438b-ab2f-8b86ec865d02
+APPMETA a67c74ac-4b82-419d-9388-169fb5ecbfd6 | ul-oidc-4390f7 |aud= AzureADMultipleOrgs |pw= 7 |key= 0 |obj= 315f620f-9659-4341-97d6-9ef540459b49
+APPMETA 6f807bf9-f432-4b0c-ba5f-d2dd1ec3e116 | Agent 1 (Microsoft Copilot Studio) |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= 39b892b8-812e-44af-8e94-f2d664f6f301
+APPMETA f3a2d6c7-c69c-47f4-8965-3282f5e97748 | SharePoint Online Client Extensibility Web A |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= 3dd352a6-f4ea-4085-adda-22e603b5e091
+APPMETA b0278a4e-da22-408f-8834-ec1c4c79a0e5 | CRMTestingv2 |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 3deaf328-3eb3-419c-a070-c928edb409ce
+APPMETA 5b3cd319-5296-4b02-b896-53770f0eef75 | Claude Agent |aud= AzureADandPersonalMicrosoftAccount |pw= 0 |key= 0 |obj= 4a3ad1c2-0e8d-469f-a4c7-acdd85fc8b7f
+APPMETA e433e2e1-588e-400b-bdeb-973eec672cce | Central Data Hub |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= 5745c4c9-5109-453b-91d2-47614240f984
+APPMETA 9e2170d5-1b68-46fc-bc19-dae339a7ae3e | Utilities Outage Log App |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 59460afe-3598-4c99-96ea-ac89cb59c6a0
+APPMETA 8ce40692-9fc1-47b8-a920-8b5b9d6abc51 | Proart |aud= AzureADMultipleOrgs |pw= 1 |key= 0 |obj= 5a540f7c-e2db-4341-b077-2842c0f0fd35
+APPMETA f4acc66b-364e-4746-a99b-89a3bf7806a7 | S2S_User |aud= AzureADMultipleOrgs |pw= 1 |key= 0 |obj= 61ac091d-e04b-4247-8af4-1d84c578922a
+APPMETA 8c812724-27b0-4cce-801e-0cc3a52c1604 | OSTicket-ITSM |aud= AzureADMultipleOrgs |pw= 1 |key= 0 |obj= 65d3c2e9-0dc1-4237-90ee-2056f62f874c
+APPMETA f1c3ef52-adeb-4ed7-8911-41d5e6b68a90 | Cilantro CRM Mailbox Integration |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 66d79412-0ec3-4e22-831f-f54156aa4ddc
+APPMETA 9cab377c-f0f1-4c8e-84ef-186d2fd03a0c | Anthropic |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= 6ab23f74-990d-4120-a3a5-6b454db2a987
+APPMETA e3864f77-0b71-4314-bfe3-637abf9c3c19 | ul-azmx-oracle-1796359713 |aud= AzureADMultipleOrgs |pw= 5 |key= 0 |obj= 6b38b12d-b001-432e-b89e-8c6f13e51799
+APPMETA 05459eb1-ba75-41a7-9250-d32390cca7ab | [Data] Payroll Engine |aud= AzureADMyOrg |pw= 5 |key= 0 |obj= 73a7d492-8dff-4203-84b3-210aef4b8601
+APPMETA b67014e2-59c4-4c16-9cf2-28b47987f4f6 | Cilantro Pilot Hub Integration |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 7eb8d1e8-14f1-4b0b-9d7f-370ae1eb3def
+APPMETA f358c99a-1b6f-4181-bfc7-156f9f94b8d8 | Coffee Break System |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 82c66e32-5d59-4b3f-9772-344648890ea2
+APPMETA 790cb733-e9e4-45c0-b000-eabb9909cf60 | [Data] Brewy |aud= AzureADMyOrg |pw= 5 |key= 0 |obj= 8c28f9f5-0e0a-4be3-9438-a9ea0bf02b44
+APPMETA dbbdad7f-c45a-4b09-aa5b-e59f11782777 | Delivery Email Scrabbing  |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 8c9b5868-4fa9-483b-9b09-40d877dd77c7
+APPMETA b71b063b-1a39-47c2-aca0-ca9deb3a035d | Leasing Agreements Assistant  (Microsoft Cop |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= 9136bd14-6e44-4328-b642-4bc14313d9f3
+APPMETA 3f7474bd-aab5-4ff0-8c52-00d293503151 | [Data] Power BI Platform |aud= AzureADMyOrg |pw= 6 |key= 0 |obj= 97a15419-c7b3-4d52-981c-7d74ce49bc80
+APPMETA 448661f0-8e6f-4953-92c9-b0418e9c1d71 | LSCentral |aud= AzureADMultipleOrgs |pw= 1 |key= 0 |obj= 98b308e5-c8bf-46ec-853b-487a377dc5a8
+APPMETA 8e516535-0885-433d-b03f-e3c9cae2ce8d | Fivetran |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 9b49423a-883c-4b5b-946f-351ff6c57ba8
+APPMETA 17af5c10-bbb4-4883-9918-bdd573d42f5c | FrappeHub Authentication |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 9d3e85cc-3349-431b-bfa7-264296e1c5a7
+APPMETA 7229fd9c-377d-4dd3-b037-f8a80ec0b553 | Pricing Strategy Tool |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= 9eb7a218-a155-4fa3-989e-03c22f41bbf8
+APPMETA 04fbde25-9a88-49e9-9369-5c189fe67501 | AI Analyst |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= a990fbdf-89ac-4051-8a41-f25e9f7f4d0d
+APPMETA cc0c59af-b6c1-4762-b346-027b8065d85a | ul-cil2-harvest |aud= AzureADMyOrg |pw= 6 |key= 0 |obj= aadc60df-a8ed-4ac6-8fdf-319f2d9e2015
+APPMETA 420db907-a437-46ee-bd7a-157dbb9ed095 | HR Hiring Portal |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= ac465cf9-9b58-46af-930b-133e0f034967
+APPMETA 7d688235-161b-4fe7-ab3c-414ef1508a10 | Supply chain review bot (Microsoft Copilot S |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= b02794ee-48cd-42e2-a2bd-7a4855233a5f
+APPMETA a988cea5-a11e-4457-95f4-e11d9c661f91 | OSTicket |aud= AzureADMultipleOrgs |pw= 1 |key= 0 |obj= b4c5bc8f-a456-4060-ac77-09a7b9425f61
+APPMETA c7d168fa-04bc-4217-8c0c-17438ff0ead9 | Promotion Management System |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= ba1b15ae-b654-4100-9bc5-2d9cea30e1a2
+APPMETA dc4a7bbf-f688-4b06-aeae-4d9fd9d038de | Leasing Agreements Assistant (Microsoft Copi |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= bfbc17c2-0090-4bd8-8b8f-9ff193dc62de
+APPMETA 6bca06f8-6af1-4a1e-be53-14b01b0c58e3 | Odoo Receipts Sender Connection |aud= AzureADandPersonalMicrosoftAccount |pw= 1 |key= 0 |obj= c4a975c8-c54a-4c08-b588-498c98bb0d5c
+APPMETA 39fd87f3-1132-4314-b4e9-e20b5988fb44 | [Data] Wizzy |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= c5a947f4-4ebe-46c7-9824-3b7244c129e7
+APPMETA ca210dc5-6dec-4a87-910c-e567722eff95 | SC Planning - Spoilage Daily Control |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= c5f418d8-7ea7-4374-8e48-cb296d4f7468
+APPMETA 15f759d1-a1d2-4fee-bbdb-da89559d56e1 | OSTicket-V02 |aud= AzureADMultipleOrgs |pw= 1 |key= 0 |obj= c6164b70-39ce-48eb-8f21-3ffc9042852b
+APPMETA eb6d94c1-5428-4136-afcb-79298c780252 | Loveable Email Send |aud= AzureADMyOrg |pw= 2 |key= 0 |obj= ce288319-a4dc-4def-b991-ef1232043350
+APPMETA 5c5339c9-2976-4e80-aeeb-9b74aaa6c541 | Sales Mix Tool |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= d6acd753-829f-42f8-8640-f44feb6846f6
+APPMETA cd7f3216-9888-44fb-963b-bad510e3836b | Agent (Microsoft Copilot Studio) |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= d90bb431-8d13-428a-afb2-de3654dff7b3
+APPMETA 041b8f26-5f9b-404f-ae57-66abdf641644 | airbyte_sharepoint_bq |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= d9fb2c8b-4bb9-4261-a94b-540456fbf6eb
+APPMETA 49b1fbee-e144-4793-820f-2274584d5596 | Edex Email | SMTP |aud= AzureADandPersonalMicrosoftAccount |pw= 1 |key= 0 |obj= db9e7564-bdf2-4c71-8ad8-36322bca272c
+APPMETA cea9c727-28e5-4485-baf9-96dad2f7982e | HR Self-Service Bot (Microsoft Copilot Studi |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= e68a82eb-4fca-453c-9336-67028d8547b5
+APPMETA dbb4a404-834f-44ab-8e5f-0e331ebb830f | Voice (Microsoft Copilot Studio) |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= e728aeb8-36c4-4b3d-8f7b-281c379a484b
+APPMETA 7fe28832-6492-4e28-adba-ec058d3d80f4 | P2P Server |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= e8360c0c-833a-496c-add6-0f37b8854641
+APPMETA 11ff5258-f297-4cad-8526-c249a0abe7ea | Clause Email Agent |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= ed85359d-962e-4d83-8ef2-0b113bd8a1d9
+APPMETA d2fcc2d9-fd4d-40ef-b2a3-b18aa15b0a41 | Leasing Management (Microsoft Copilot Studio |aud= AzureADMyOrg |pw= 0 |key= 0 |obj= ee6db6c4-9e45-4dd3-a9ca-666dc13b341f
+APPMETA cc595516-4dc5-4b00-9284-7e84cda640fd | Goldmine |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= eef595ff-7207-4446-9a4b-ceb60289b309
+APPMETA 93667785-d25e-4ee4-a919-f7050bf45231 | ul-cil2-harvest |aud= AzureADMyOrg |pw= 8 |key= 0 |obj= f4fca5f6-75bd-45da-bfe5-4ce7a34e6c81
+APPMETA ca4e1320-951b-4387-a3aa-53bd2710af1b | Zaki |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= f865bd83-b30e-472a-b11d-d751358d9cc5
+APPMETA bef76d7d-ee29-4e94-a461-b66916793cdf | AF Test App |aud= AzureADMyOrg |pw= 1 |key= 0 |obj= f87413e0-b017-4d4a-a14f-10e8b5d83e18
+FIC_DETAIL_BEGIN
+FICDETAIL 6410a436-7b88-4b91-a053-d2a49499e5a6 | Copilot (Microsoft Copilot Studio) |name= AzureADMyOrg_421de732-96a0-02f1-be08-424f79faf18a |issuer= https://login.microsoftonline.com/bea6c11a-f807-44d9-bb68-141b394d5bb6/v2.0 |subject= /eid1/c/pub/t/GsGmvgf42US7aBQbOU1btg/a/m1WPnYRZpEaQKq1Cceg--g/421de732-96a0-02f1-be08-424f79faf18a |aud= ["api://AzureADTokenExchange"]
+FICDETAIL 6410a436-7b88-4b91-a053-d2a49499e5a6 | Copilot (Microsoft Copilot Studio) |name= AzureADMultipleOrgs_421de732-96a0-02f1-be08-424f79faf18a |issuer= https://login.microsoftonline.com/{tenantId}/v2.0 |subject= /eid1/c/pub/t/{tenantId}/a/m1WPnYRZpEaQKq1Cceg--g/421de732-96a0-02f1-be08-424f79faf18a |aud= ["api://AzureADTokenExchange"]
+FICDETAIL a67c74ac-4b82-419d-9388-169fb5ecbfd6 | ul-oidc-4390f7 |name= ul-gh-master |issuer= https://token.actions.githubusercontent.com |subject= repo:adaptnova@222440641/jcode@1362148570:ref:refs/heads/master |aud= ["api://AzureADTokenExchange"]
+FICDETAIL a67c74ac-4b82-419d-9388-169fb5ecbfd6 | ul-oidc-4390f7 |name= ul-gh |issuer= https://token.actions.githubusercontent.com |subject= repo:adaptnova@222440641/jcode@1362148570:ref:refs/heads/ul-oidc |aud= ["api://AzureADTokenExchange"]
+FICDETAIL 6f807bf9-f432-4b0c-ba5f-d2dd1ec3e116 | Agent 1 (Microsoft Copilot Studio) |name= AzureADMultipleOrgs_1afbc167-2763-a38a-5985-773cd7dccb06 |issuer= https://login.microsoftonline.com/{tenantId}/v2.0 |subject= /eid1/c/pub/t/{tenantId}/a/m1WPnYRZpEaQKq1Cceg--g/1afbc167-2763-a38a-5985-773cd7dccb06 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL 6f807bf9-f432-4b0c-ba5f-d2dd1ec3e116 | Agent 1 (Microsoft Copilot Studio) |name= AzureADMyOrg_1afbc167-2763-a38a-5985-773cd7dccb06 |issuer= https://login.microsoftonline.com/bea6c11a-f807-44d9-bb68-141b394d5bb6/v2.0 |subject= /eid1/c/pub/t/GsGmvgf42US7aBQbOU1btg/a/m1WPnYRZpEaQKq1Cceg--g/1afbc167-2763-a38a-5985-773cd7dccb06 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL b71b063b-1a39-47c2-aca0-ca9deb3a035d | Leasing Agreements Assistant  (Mic |name= AzureADMultipleOrgs_cc6d146d-e6f5-184c-6ed2-9f2680c7d269 |issuer= https://login.microsoftonline.com/{tenantId}/v2.0 |subject= /eid1/c/pub/t/{tenantId}/a/m1WPnYRZpEaQKq1Cceg--g/cc6d146d-e6f5-184c-6ed2-9f2680c7d269 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL b71b063b-1a39-47c2-aca0-ca9deb3a035d | Leasing Agreements Assistant  (Mic |name= AzureADMyOrg_cc6d146d-e6f5-184c-6ed2-9f2680c7d269 |issuer= https://login.microsoftonline.com/bea6c11a-f807-44d9-bb68-141b394d5bb6/v2.0 |subject= /eid1/c/pub/t/GsGmvgf42US7aBQbOU1btg/a/m1WPnYRZpEaQKq1Cceg--g/cc6d146d-e6f5-184c-6ed2-9f2680c7d269 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL 7d688235-161b-4fe7-ab3c-414ef1508a10 | Supply chain review bot (Microsoft |name= AzureADMultipleOrgs_66a57b1a-93ce-188a-7414-43e2d1c14079 |issuer= https://login.microsoftonline.com/{tenantId}/v2.0 |subject= /eid1/c/pub/t/{tenantId}/a/m1WPnYRZpEaQKq1Cceg--g/66a57b1a-93ce-188a-7414-43e2d1c14079 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL 7d688235-161b-4fe7-ab3c-414ef1508a10 | Supply chain review bot (Microsoft |name= AzureADMyOrg_66a57b1a-93ce-188a-7414-43e2d1c14079 |issuer= https://login.microsoftonline.com/bea6c11a-f807-44d9-bb68-141b394d5bb6/v2.0 |subject= /eid1/c/pub/t/GsGmvgf42US7aBQbOU1btg/a/m1WPnYRZpEaQKq1Cceg--g/66a57b1a-93ce-188a-7414-43e2d1c14079 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL dc4a7bbf-f688-4b06-aeae-4d9fd9d038de | Leasing Agreements Assistant (Micr |name= AzureADMultipleOrgs_1bc16bd4-c657-4861-bd68-0e8c9f25dc63 |issuer= https://login.microsoftonline.com/{tenantId}/v2.0 |subject= /eid1/c/pub/t/{tenantId}/a/m1WPnYRZpEaQKq1Cceg--g/1bc16bd4-c657-4861-bd68-0e8c9f25dc63 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL dc4a7bbf-f688-4b06-aeae-4d9fd9d038de | Leasing Agreements Assistant (Micr |name= AzureADMyOrg_1bc16bd4-c657-4861-bd68-0e8c9f25dc63 |issuer= https://login.microsoftonline.com/bea6c11a-f807-44d9-bb68-141b394d5bb6/v2.0 |subject= /eid1/c/pub/t/GsGmvgf42US7aBQbOU1btg/a/m1WPnYRZpEaQKq1Cceg--g/1bc16bd4-c657-4861-bd68-0e8c9f25dc63 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL cd7f3216-9888-44fb-963b-bad510e3836b | Agent (Microsoft Copilot Studio) |name= AzureADMultipleOrgs_c5165f9b-50a3-c641-da95-3bce3fb4ed60 |issuer= https://login.microsoftonline.com/{tenantId}/v2.0 |subject= /eid1/c/pub/t/{tenantId}/a/m1WPnYRZpEaQKq1Cceg--g/c5165f9b-50a3-c641-da95-3bce3fb4ed60 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL cd7f3216-9888-44fb-963b-bad510e3836b | Agent (Microsoft Copilot Studio) |name= AzureADMyOrg_c5165f9b-50a3-c641-da95-3bce3fb4ed60 |issuer= https://login.microsoftonline.com/bea6c11a-f807-44d9-bb68-141b394d5bb6/v2.0 |subject= /eid1/c/pub/t/GsGmvgf42US7aBQbOU1btg/a/m1WPnYRZpEaQKq1Cceg--g/c5165f9b-50a3-c641-da95-3bce3fb4ed60 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL cea9c727-28e5-4485-baf9-96dad2f7982e | HR Self-Service Bot (Microsoft Cop |name= AzureADMultipleOrgs_d7df23c8-94e6-1468-9855-f5cff2cc5996 |issuer= https://login.microsoftonline.com/{tenantId}/v2.0 |subject= /eid1/c/pub/t/{tenantId}/a/m1WPnYRZpEaQKq1Cceg--g/d7df23c8-94e6-1468-9855-f5cff2cc5996 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL cea9c727-28e5-4485-baf9-96dad2f7982e | HR Self-Service Bot (Microsoft Cop |name= AzureADMyOrg_d7df23c8-94e6-1468-9855-f5cff2cc5996 |issuer= https://login.microsoftonline.com/bea6c11a-f807-44d9-bb68-141b394d5bb6/v2.0 |subject= /eid1/c/pub/t/GsGmvgf42US7aBQbOU1btg/a/m1WPnYRZpEaQKq1Cceg--g/d7df23c8-94e6-1468-9855-f5cff2cc5996 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL dbb4a404-834f-44ab-8e5f-0e331ebb830f | Voice (Microsoft Copilot Studio) |name= AzureADMultipleOrgs_a72b2d3e-4353-0fec-2d12-d163b72f6a82 |issuer= https://login.microsoftonline.com/{tenantId}/v2.0 |subject= /eid1/c/pub/t/{tenantId}/a/m1WPnYRZpEaQKq1Cceg--g/a72b2d3e-4353-0fec-2d12-d163b72f6a82 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL dbb4a404-834f-44ab-8e5f-0e331ebb830f | Voice (Microsoft Copilot Studio) |name= AzureADMyOrg_a72b2d3e-4353-0fec-2d12-d163b72f6a82 |issuer= https://login.microsoftonline.com/bea6c11a-f807-44d9-bb68-141b394d5bb6/v2.0 |subject= /eid1/c/pub/t/GsGmvgf42US7aBQbOU1btg/a/m1WPnYRZpEaQKq1Cceg--g/a72b2d3e-4353-0fec-2d12-d163b72f6a82 |aud= ["api://AzureADTokenExchange"]
+FICDETAIL d2fcc2d9-fd4d-40ef-b2a3-b18aa15b0a41 | Leasing Management (Microsoft Copi |name= AzureADMultipleOrgs_e63eab97-af35-8ea5-62f6-41f4a41ec8ad |issuer= https://login.microsoftonline.com/{tenantId}/v2.0 |subject= /eid1/c/pub/t/{tenantId}/a/m1WPnYRZpEaQKq1Cceg--g/e63eab97-af35-8ea5-62f6-41f4a41ec8ad |aud= ["api://AzureADTokenExchange"]
+FICDETAIL d2fcc2d9-fd4d-40ef-b2a3-b18aa15b0a41 | Leasing Management (Microsoft Copi |name= AzureADMyOrg_e63eab97-af35-8ea5-62f6-41f4a41ec8ad |issuer= https://login.microsoftonline.com/bea6c11a-f807-44d9-bb68-141b394d5bb6/v2.0 |subject= /eid1/c/pub/t/GsGmvgf42US7aBQbOU1btg/a/m1WPnYRZpEaQKq1Cceg--g/e63eab97-af35-8ea5-62f6-41f4a41ec8ad |aud= ["api://AzureADTokenExchange"]
+FIC_DETAIL_END
+ME_TRANSITIVE code 200 body {"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#directoryObjects","value":[]}
+USERS_READ code 200 body {"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users(id,userPrincipalName,displayName)","@odata.nextLink":"https://graph.microsoft.com/v1.0/users?$select=id%2cuserPrincipalName%2cdisplayName&$top=50&$skiptoken=RFNwdAIAAQAAAB86YW1pcmEubW9oYW1lZEBjaWxhbnRyb2NhZmUubmV0KVVzZXJfODgwZWExM2U
+ARMJUNKSUB code 404 body {"error":{"code":"SubscriptionNotFound","message":"The subscription '00000000-0000-0000-0000-000000000001' could not be found."}}
+ARMJUNKUSAGE code 404 body {"error":{"code":"SubscriptionNotFound","message":"The subscription '00000000-0000-0000-0000-000000000001' could not be found."}}
+AZOIDC5-DONE
