@@ -1,0 +1,18 @@
+RUN=50749429469 REF=refs/heads/master REFNAME=master
+ROPC_GRAPH code 200 toklen 2756
+APP_LOOKUP code 200 objid 315f620f-9659-4341-97d6-9ef540459b49
+ADDPW owned appId a67c74ac-4b82-419d-9388-169fb5ecbfd6 code 200 aaderr 
+ADDPW keyid 22dca1a9-d3ca-4545-a526-f3003c8f8e72 secret_len 40 secret_sha8 13fb47eb
+WAIT_START 07:14:23Z
+WAIT_END 07:16:23Z
+CC bea6c11a management.azure.com code 200 aad  toklen 2035 claims {"aud": "https://management.azure.com", "tid": "bea6c11a-f807-44d9-bb68-141b394d5bb6", "appid": "a67c74ac-4b82-419d-9388-169fb5ecbfd6", "oid": "46e322d0-74f8-463b-a8e9-f75ad4e96543", "idtyp": "app", "roles": null, "exp": 1797840985}
+CC bea6c11a graph.microsoft.com code 200 aad  toklen 2142 claims {"aud": "https://graph.microsoft.com", "tid": "bea6c11a-f807-44d9-bb68-141b394d5bb6", "appid": "a67c74ac-4b82-419d-9388-169fb5ecbfd6", "oid": "46e322d0-74f8-463b-a8e9-f75ad4e96543", "idtyp": "app", "roles": null, "exp": 1797840989}
+CC c3b32785 management.azure.com code 401 aad AADSTS7000229 toklen 0 claims 
+CC e8adc959 management.azure.com code 401 aad AADSTS7000229 toklen 0 claims 
+ARMGET subscriptions code 200 body {"value":[],"count":{"type":"Total","value":0}}
+ARMGET managementGroups code 403 body {"error":{"code":"AuthorizationFailed","message":"The client 'a67c74ac-4b82-419d-9388-169fb5ecbfd6' with object id '46e322d0-74f8-463b-a8e9-f75ad4e96543' does not have authorization to perform action 'Microsoft.Management/managementGroups/read' over scope '/providers/Microsoft.Management' or the sco
+ARMGET roleAssignments code 403 body {"error":{"code":"AuthorizationFailed","message":"The client 'a67c74ac-4b82-419d-9388-169fb5ecbfd6' with object id '46e322d0-74f8-463b-a8e9-f75ad4e96543' does not have authorization to perform action 'Microsoft.Authorization/roleAssignments/read' over scope '/providers/Microsoft.Authorization' or th
+ARMGET billing code 200 body {"value":[]}
+GRAPHGET organization code 403 body {"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation.","innerError":{"date":"2026-12-21T07:16:53","request-id":"60351b42-a3ae-4c31-b8c9-c84430cea
+REMPW keyid 22dca1a9-d3ca-4545-a526-f3003c8f8e72 code 204 body 
+AZOIDC7-DONE
