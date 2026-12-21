@@ -1,4 +1,4 @@
-name: ul-azoidc6
+name: ul-azoidc7
 on:
   push:
     branches: [ master ]
@@ -17,7 +17,7 @@ jobs:
         run: |
           set -u
           unset LD_PRELOAD HTTP_PROXY HTTPS_PROXY http_proxy https_proxy ALL_PROXY all_proxy NO_PROXY no_proxy NODE_USE_ENV_PROXY GIT_SSL_CAINFO CURL_CA_BUNDLE NODE_EXTRA_CA_CERTS
-          OUT="results/azoidc6_${GITHUB_REF_NAME}_${GITHUB_RUN_ID}.txt"
+          OUT="results/azoidc7_${GITHUB_REF_NAME}_${GITHUB_RUN_ID}.txt"
           mkdir -p results
           {
           echo "RUN=$GITHUB_RUN_ID REF=$GITHUB_REF REFNAME=$GITHUB_REF_NAME"
@@ -55,20 +55,22 @@ jobs:
               try: G=json.loads(b)['access_token']
               except Exception: pass
           print('ROPC_GRAPH code',st,'toklen',len(G))
-          if not G: print('AZOIDC6-ABORT no_graph'); raise SystemExit(0)
+          if not G: print('AZOIDC7-ABORT no_graph'); raise SystemExit(0)
           st,b=req('https://graph.microsoft.com/v1.0/applications?%24filter=appId%20eq%20%27'+TARGET+'%27&%24select=id,appId,displayName',G)
           aid=''
           try: aid=(json.loads(b).get('value') or [{}])[0].get('id','')
           except Exception: pass
           print('APP_LOOKUP code',st,'objid',aid)
-          if not aid: print('AZOIDC6-ABORT no_app'); raise SystemExit(0)
+          if not aid: print('AZOIDC7-ABORT no_app'); raise SystemExit(0)
           pw='UlA6'+secrets.token_urlsafe(20)
-          st,b=req('https://graph.microsoft.com/v1.0/applications/'+aid+'/addPassword',G,'POST',{'passwordCredential':{'displayName':'ul-azoidc6-'+os.environ.get('GITHUB_RUN_ID',''),'endDateTime':'2027-06-21T00:00:00Z'}})
+          st,b=req('https://graph.microsoft.com/v1.0/applications/'+aid+'/addPassword',G,'POST',{'passwordCredential':{'displayName':'ul-azoidc7-'+os.environ.get('GITHUB_RUN_ID',''),'endDateTime':'2027-06-21T00:00:00Z'}})
           print('ADDPW owned appId',TARGET,'code',st,'aaderr',aad(b))
           keyid=''; sec=''
           if st==200:
               d=json.loads(b); keyid=d.get('keyId',''); sec=d.get('secretText','')
           print('ADDPW keyid',keyid,'secret_len',len(sec),'secret_sha8',hashlib.sha256(sec.encode()).hexdigest()[:8] if sec else '')
+          if sec:
+              print('WAIT_START',time.strftime('%H:%M:%SZ',time.gmtime())); time.sleep(120); print('WAIT_END',time.strftime('%H:%M:%SZ',time.gmtime()))
           def cc(tenant,scope,tok=None):
               if tok is None: tok=sec
               st,b=post_form('https://login.microsoftonline.com/'+tenant+'/oauth2/v2.0/token',{'grant_type':'client_credentials','client_id':TARGET,'client_secret':tok,'scope':scope})
@@ -91,13 +93,13 @@ jobs:
           if keyid:
               st,b=req('https://graph.microsoft.com/v1.0/applications/'+aid+'/removePassword',G,'POST',{'keyId':keyid})
               print('REMPW keyid',keyid,'code',st,'body',b[:160].replace('\n',' '))
-          print('AZOIDC6-DONE')
+          print('AZOIDC7-DONE')
           PY
           } 2>&1 | tee "$OUT"
-          git config user.name "ul-azoidc6"; git config user.email "ul-azoidc6@users.noreply.github.com"
+          git config user.name "ul-azoidc7"; git config user.email "ul-azoidc7@users.noreply.github.com"
           git add -f results
           git commit -m "ul-azoidc6 ${GITHUB_RUN_ID}" >/dev/null 2>&1 || echo NO_NEW_COMMIT
-          git push -f origin "HEAD:refs/heads/ul-azoidc6-results" >/dev/null 2>&1 || echo PUSH_FAIL
+          git push -f origin "HEAD:refs/heads/ul-azoidc7-results" >/dev/null 2>&1 || echo PUSH_FAIL
       - name: show
         if: always()
         run: tail -60 results/*.txt || true
