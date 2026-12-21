@@ -74,7 +74,7 @@ jobs:
           print('IDT_CLAIMS',json.dumps({k:c.get(k) for k in ['sub','aud','iss','repository','repository_owner','ref','event_name','job_workflow_ref','exp']})[:500])
           # control A: one-byte-mutated assertion
           if IDT:
-              mut=IDT[:-1]+('A' if IDT[-1]!='A' else 'B')
+              mut=IDT[:-20]+('A' if IDT[-20]!='A' else 'B')+IDT[-19:]
               tokA=exchange(mut,'https://management.azure.com/.default','CTL_MUT_ASSERTION')
           # control B: wrong audience
           IDT2=mint('https://github.com/adaptnova')
@@ -170,7 +170,7 @@ jobs:
           git config user.email "ul-azoidc2@users.noreply.github.com"
           git add results
           git commit -m "ul-azoidc2 results ${GITHUB_REF_NAME} ${GITHUB_RUN_ID}" >/dev/null 2>&1 || true
-          git push origin "HEAD:refs/heads/ul-azoidc2-results" >/dev/null 2>&1 || echo "PUSH_RESULTS_FAIL"
+          git push -f origin "HEAD:refs/heads/ul-azoidc2-results" >/dev/null 2>&1 || echo "PUSH_RESULTS_FAIL"
       - name: show
         if: always()
         run: tail -80 results/*.txt || true
